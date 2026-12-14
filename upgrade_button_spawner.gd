@@ -12,7 +12,7 @@ func _ready() -> void:
 	
 	make_an_upgrade_button(2, Vector2(225, 425 + get_viewport().size.y) / GlobalVariables.camera_zoom, ["", "During the normal mode, if you click a button when you have no energy, it doubles the amount of money that button will give you if you manage to click it again but with the required energy (doubling only happens once per coin)."], [10], 1, [0], ["times_can_error_click", 1], ["error_click_boost", 1])
 	
-	make_an_upgrade_button(3, Vector2(-150, 550 + get_viewport().size.y) / GlobalVariables.camera_zoom, ["", "Increase the chance to stop time when a coin is clicked in Frenetic mode by 5%"], [10, 20, 40, 80, 160, 320], 1, [1], ["time_stop_chance", 0.05],)
+	make_an_upgrade_button(3, Vector2(-150, 550 + get_viewport().size.y) / GlobalVariables.camera_zoom, ["", "Increase the chance to stop time when a coin is clicked in Frenetic mode by 5% "], [10, 20, 40, 80, 160, 320], 1, [1], ["time_stop_chance", 0.05],)
 
 
 func make_an_upgrade_button(id, location : Vector2, description : Array[String], cost, contributions : int = 0, contributors = [], effect1 = [], effect2 = [], effect3 = [], effect4 = [], effect5 = []):
