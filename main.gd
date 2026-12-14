@@ -131,10 +131,13 @@ func _process(delta: float) -> void:
 			elif GlobalVariables.tutorial_phase == 0 and GlobalVariables.time_until_transition < GlobalVariables.first_phase_time - 3.5:
 				GlobalVariables.paused = true
 		
+		if energy_loss_in:
+			energy_loss_in -= 1
+			if energy_loss_in <= 0:
+				GlobalVariables.energy -= queued_energy_loss
+				queued_energy_loss = 0
+				energy_loss_in = 0
 		
-		
-		if Input.is_action_just_pressed("mouse_right_click") and GlobalVariables.tutorial_phase == 0:
-			GlobalVariables.money += 100
 		
 	else:
 		if has_node("ButtonTimer"):
@@ -144,14 +147,7 @@ func _process(delta: float) -> void:
 			if GlobalVariables.paused_for <= 0:
 				GlobalVariables.paused_for = 0
 				GlobalVariables.paused = false
-	
-	
-	if energy_loss_in:
-		energy_loss_in -= 1
-		if energy_loss_in <= 0:
-			GlobalVariables.energy -= queued_energy_loss
-			queued_energy_loss = 0
-			energy_loss_in = 0
+
 
 
 

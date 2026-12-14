@@ -96,9 +96,7 @@ func _process(_delta: float) -> void:
 			if button_pressed and not button_pressed_last_frame:
 				GlobalVariables.tutorial_phase = 1
 				GlobalVariables.paused = false
-		
-		if has_node("ButtonTimer"):
-			$ButtonTimer.paused = true
+	
 	
 	if has_node("ButtonTimer"):
 		if GlobalVariables.paused:
