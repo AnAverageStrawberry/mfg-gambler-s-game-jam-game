@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
 		
 		
 		if Input.is_action_just_pressed("mouse_right_click") and GlobalVariables.tutorial_phase == 0:
-			GlobalVariables.money += 10
+			GlobalVariables.money += 100
 		
 	else:
 		if has_node("ButtonTimer"):
