@@ -71,7 +71,6 @@ func button_timer_timeout(): # when the button timer times out, make a new butto
 
 func money_button_pressed():
 	if (not GlobalVariables.paused) or GlobalVariables.tutorial_phase == 0:
-		print(str(GlobalVariables.coin_bonus_chance))
 		if GlobalVariables.energy > 0:
 			queued_energy_loss += 1
 			energy_loss_in = 2
@@ -85,9 +84,12 @@ func money_button_pressed():
 			coin_sound_effect.autoplay = true
 			coin_sound_effect.finished.connect(delete_soundplayer)
 			add_child(coin_sound_effect)
-			if randf() < GlobalVariables.time_stop_chance and GlobalVariables.game_phase == 2:
+			if randf() < GlobalVariables.time_stop_chance and GlobalVariables.game_phase == 2 and GlobalVariables.paused_for <= 0:
 				GlobalVariables.paused = true
 				GlobalVariables.paused_for = GlobalVariables.time_stop_duration
+				if GlobalVariables.time_stop_coins > 0:
+					for coin in range(GlobalVariables.time_stop_coins):
+						create_custom_button("MoneyButton", "", "res://Coin V5.png", Callable(money_button_pressed), Vector2(randf() * get_viewport_size().x, randf() * get_viewport_size().y), Vector2(0.5, 0.53))
 
 
 
@@ -129,12 +131,6 @@ func _process(delta: float) -> void:
 			elif GlobalVariables.tutorial_phase == 0 and GlobalVariables.time_until_transition < GlobalVariables.first_phase_time - 3.5:
 				GlobalVariables.paused = true
 		
-		if energy_loss_in:
-			energy_loss_in -= 1
-			if energy_loss_in <= 0:
-				GlobalVariables.energy -= queued_energy_loss
-				queued_energy_loss = 0
-				energy_loss_in = 0
 		
 		
 		if Input.is_action_just_pressed("mouse_right_click") and GlobalVariables.tutorial_phase == 0:
@@ -150,7 +146,12 @@ func _process(delta: float) -> void:
 				GlobalVariables.paused = false
 	
 	
-	
+	if energy_loss_in:
+		energy_loss_in -= 1
+		if energy_loss_in <= 0:
+			GlobalVariables.energy -= queued_energy_loss
+			queued_energy_loss = 0
+			energy_loss_in = 0
 
 
 

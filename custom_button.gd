@@ -89,11 +89,6 @@ func _process(_delta: float) -> void:
 		if has_node("this button's label"):
 			$"this button's label".size.x = size.x
 		
-			if has_node("ButtonTimer"):
-				if GlobalVariables.paused:
-					$ButtonTimer.paused = true
-				else:
-					$ButtonTimer.paused = false
 		
 	
 	else:
@@ -104,6 +99,13 @@ func _process(_delta: float) -> void:
 		
 		if has_node("ButtonTimer"):
 			$ButtonTimer.paused = true
+	
+	if has_node("ButtonTimer"):
+		if GlobalVariables.paused:
+			$ButtonTimer.paused = true
+		else:
+			$ButtonTimer.paused = false
+	
 	
 	
 	pivot_offset = size / 2

@@ -27,3 +27,4 @@ var time_stop_duration : float = 0
 var paused_for : float = 0
 var times_can_error_click : int = 0
 var error_click_boost : int = 1
+var time_stop_coins : int = 0

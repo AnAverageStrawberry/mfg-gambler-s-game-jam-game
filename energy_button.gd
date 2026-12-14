@@ -54,7 +54,7 @@ func _process(_delta: float) -> void:
 
 func create_soundplayer():
 	
-	if GlobalVariables.energy < GlobalVariables.max_energy and (not GlobalVariables.paused or GlobalVariables.tutorial_phase == 1):
+	if GlobalVariables.energy < GlobalVariables.max_energy and (not GlobalVariables.paused or GlobalVariables.tutorial_phase >= 1):
 		scale = Vector2(custom_scale.y + (custom_scale.y - custom_scale.x) * SIZE_INCREASE_WHEN_PRESSED, custom_scale.y + (custom_scale.y - custom_scale.x) * SIZE_INCREASE_WHEN_PRESSED)
 		var eating_effect = AudioStreamPlayer.new()
 		eating_effect.autoplay = true

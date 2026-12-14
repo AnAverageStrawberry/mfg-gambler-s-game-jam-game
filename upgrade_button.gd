@@ -28,6 +28,7 @@ var upgradeEffects : Dictionary = {
 "time_stop_duration" : 0,
 "times_can_error_click" : 0,
 "error_click_boost" : 0,
+"time_stop_coins" : 0,
 }
  
 
