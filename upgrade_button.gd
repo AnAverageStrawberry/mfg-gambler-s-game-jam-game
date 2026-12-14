@@ -56,9 +56,6 @@ func _ready() -> void:
 	theme.set_stylebox("tooltip_theme", "TooltipPanel", tooltip_stylebox)
 	
 	
-	
-	
-	
 	if label_text != "":
 		var a_label = Label.new()
 		a_label.text = label_text
@@ -71,15 +68,7 @@ func _ready() -> void:
 	if upgradeCost.size() == 0:
 		button_was_exhausted()
 	
-	
-	
-	
-	
 	button_up.connect(just_pressed)
-
-
-
-
 
 
 func _make_custom_tooltip(for_text: String) -> Object:
