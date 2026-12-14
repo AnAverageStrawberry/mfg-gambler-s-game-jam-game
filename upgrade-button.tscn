@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dh60ovab1bd34"]
+
+[ext_resource type="Script" uid="uid://cl6k6dkqr1vbg" path="res://upgrade_button.gd" id="1_grhog"]
+
+[sub_resource type="Theme" id="Theme_grhog"]
+resource_name = "tooltip_theme"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grhog"]
+bg_color = Color(0.21962553, 0.4457081, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uogov"]
+bg_color = Color(0.5611073, 0.70448726, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5t0c"]
+bg_color = Color(0.3715276, 0.5634094, 0.9934713, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6uxn"]
+resource_name = "disabled"
+bg_color = Color(0, 0, 0.3647059, 1)
+
+[node name="Upgrade Button" type="Button" unique_id=1182416927]
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_grhog")
+theme_override_styles/normal = SubResource("StyleBoxFlat_grhog")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uogov")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y5t0c")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_v6uxn")
+action_mode = 0
+script = ExtResource("1_grhog")

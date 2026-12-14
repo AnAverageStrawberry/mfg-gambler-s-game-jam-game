@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cjmesxnbuxav7"]
+
+[ext_resource type="Script" uid="uid://frl7qrfgjct5" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bd83hfmavflx8" path="res://energy-bar.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://bhuvk3o73464x" path="res://energybar-pos-manager.gd" id="2_7mycd"]
+[ext_resource type="Texture2D" uid="uid://d65xos34dl53" path="res://empty.png" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://wj6krtepef7l" path="res://particle_manager.gd" id="5_272bh"]
+[ext_resource type="Script" uid="uid://d1mw8hxx2q7b3" path="res://unused_gatling_particles.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://cj1oalgo0y080" path="res://reset_reminder.gd" id="6_cegan"]
+[ext_resource type="Script" uid="uid://be8l6jamamson" path="res://hud.gd" id="7_272bh"]
+[ext_resource type="Script" uid="uid://c4rjxsrh32vfd" path="res://camera_2d.gd" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://bnf8df5lf8l1h" path="res://upgrade_button_spawner.gd" id="9_kek77"]
+[ext_resource type="AudioStream" uid="uid://co8v5o7e73h3d" path="res://MFG game jam game loop music self-composed no gap.wav" id="10_efxa6"]
+[ext_resource type="Script" uid="uid://bbx14ba06vrwg" path="res://game_loop_music_player.gd" id="11_dg77c"]
+[ext_resource type="Script" uid="uid://dee4fqlfl0k5b" path="res://passive_music_player.gd" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://b5ax0dgjr5sjr" path="res://MFG game jam passive music self-composed no gap.wav" id="12_ycdy4"]
+[ext_resource type="AudioStream" uid="uid://dqpfblbms3pv5" path="res://MFG game jam music frenetic version no gaps.wav" id="14_vivmo"]
+[ext_resource type="Script" uid="uid://6doaswui47n4" path="res://frenetic_game_loop_music_player.gd" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://bd6kldekjvc5t" path="res://frenetic_mode_label.gd" id="16_2cqfq"]
+[ext_resource type="Script" uid="uid://dskpnb8iagb47" path="res://description_tutorial.gd" id="17_074og"]
+[ext_resource type="Script" uid="uid://dgbj6a2guv7j2" path="res://movement_tutorial.gd" id="17_yaehf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0, 0, 0, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.96862745, 0.50980395, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yaehf"]
+font_color = Color(0.42352942, 0, 0, 1)
+outline_size = 3
+shadow_color = Color(0, 0, 0, 0.5019608)
+
+[node name="Main" type="Node" unique_id=1601633886]
+script = ExtResource("1_ig7tw")
+
+[node name="Energy Bar Pos Manager" type="Node2D" parent="." unique_id=835870333]
+script = ExtResource("2_7mycd")
+
+[node name="Energy Bar" type="ProgressBar" parent="Energy Bar Pos Manager" unique_id=117077534]
+z_index = 1
+y_sort_enabled = true
+offset_right = 4.0
+offset_bottom = 27.0
+tooltip_auto_translate_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_272bh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
+show_percentage = false
+script = ExtResource("2_0xm2m")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1826656334]
+ignore_rotation = false
+zoom = Vector2(1.667, 1.667)
+script = ExtResource("8_5vw27")
+
+[node name="HUD" type="Label" parent="Camera2D" unique_id=373315125]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("7_272bh")
+
+[node name="RESET REMINDER" type="Label" parent="Camera2D" unique_id=878290361]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.5
+offset_top = -11.5
+offset_right = 93.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press R to reset position"
+script = ExtResource("6_cegan")
+
+[node name="Unused Gatling Particles" type="CPUParticles2D" parent="." unique_id=247376367]
+z_index = 3
+emitting = false
+amount = 20
+texture = ExtResource("4_1bvp3")
+emission_shape = 1
+emission_sphere_radius = 50.0
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 10.0
+scale_amount_max = 10.0
+script = ExtResource("5_lquwl")
+
+[node name="Particle Manager" type="Node2D" parent="." unique_id=103380642]
+script = ExtResource("5_272bh")
+
+[node name="Upgrade Button Spawner" type="Node" parent="." unique_id=1058083568]
+script = ExtResource("9_kek77")
+
+[node name="Passive Music Player" type="AudioStreamPlayer" parent="." unique_id=1229632809]
+stream = ExtResource("12_ycdy4")
+script = ExtResource("12_dg77c")
+
+[node name="Game Loop Music Player" type="AudioStreamPlayer" parent="." unique_id=1704170827]
+stream = ExtResource("10_efxa6")
+script = ExtResource("11_dg77c")
+
+[node name="Frenetic Game Loop Music Player" type="AudioStreamPlayer" parent="." unique_id=2031094960]
+stream = ExtResource("14_vivmo")
+script = ExtResource("14_w48qg")
+
+[node name="TUTORIAL AND FRENETIC LABEL" type="Label" parent="." unique_id=379363458]
+z_index = 9
+offset_right = 126.0
+offset_bottom = 23.0
+text = "FRENETIC MODE"
+label_settings = SubResource("LabelSettings_yaehf")
+script = ExtResource("16_2cqfq")
+
+[node name="DESCRIPTION TUTORIAL" type="Label" parent="." unique_id=1896404668]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hover over one for a bit to see its description"
+script = ExtResource("17_074og")
+
+[node name="MOVEMENT TUTORIAL" type="Label" parent="." unique_id=1155338077]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "WASD OR ARROW KEYS TO MOVE
+MOVE DOWN TO FIND UPGRADES
+PRESS R TO RESET YOUR POSITION"
+script = ExtResource("17_yaehf")

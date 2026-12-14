@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://co8v5o7e73h3d"
+path="res://.godot/imported/MFG game jam game loop music self-composed no gap.wav-427be0d5d41626c19d62c93ea7e1c061.sample"
+
+[deps]
+
+source_file="res://MFG game jam game loop music self-composed no gap.wav"
+dest_files=["res://.godot/imported/MFG game jam game loop music self-composed no gap.wav-427be0d5d41626c19d62c93ea7e1c061.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
